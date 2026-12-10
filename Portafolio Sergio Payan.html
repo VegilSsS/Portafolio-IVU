@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Digital — Inserción a la Vida Universitaria | Sergio Alejandro Payán</title>
+  <meta name="description" content="Portafolio Digital del curso Inserción a la Vida Universitaria (Gr. 50). Sergio Alejandro Payán, Tecnología en Desarrollo de Software, Universidad del Valle — Sede Regional Yumbo." />
+
+  <!-- Tipografía limpia: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       PALETA EDITORIAL MINIMALISTA (MODO CLARO POR DEFECTO)
+       ========================================================= */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #F9FAFB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --border-color: #E5E7EB;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent: #9F1239;
+      --accent-soft: rgba(159, 18, 57, 0.07);
+      --nav-bg: rgba(249, 250, 251, 0.88);
+    }
+
+    /* Modo oscuro suave en carbón (sin neones ni contrastes agresivos) */
+    [data-theme="dark"] {
+      --bg-page: #121316;
+      --bg-card: #1A1C20;
+      --bg-subtle: #22252A;
+      --border-color: #2B2F36;
+      --text-primary: #E5E7EB;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #D65A70;
+      --accent-soft: rgba(214, 90, 112, 0.12);
+      --nav-bg: rgba(18, 19, 22, 0.9);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Superficies y texto semánticos */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .text-main { color: var(--text-primary); }
+    .text-sec { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .border-app { border-color: var(--border-color); }
+
+    /* Barra de progreso de lectura discreta (2px) */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: var(--accent);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Navbar fija traslúcida */
+    .navbar-glass {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Acordeones nativos <details> estilizados */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+
+    /* Enlaces de navegación */
+    .nav-link {
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra de progreso de lectura (2px) -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAVBAR SUPERIOR MINIMALISTA
+       ========================================================= -->
+  <header class="sticky top-0 z-40 navbar-glass">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#inicio" class="text-sm font-semibold tracking-tight text-main shrink-0">
+        Sergio Alejandro Payán
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium" aria-label="Navegación principal">
+        <a href="#indice" class="nav-link hidden sm:inline">Temas</a>
+        <a href="#justificacion" class="nav-link hidden md:inline">Enfoque Técnico</a>
+        <button id="open-defense-btn" type="button" class="text-accent hover:opacity-80 transition font-medium px-2 py-1 rounded-lg">
+          Defensa 6 min
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"
+          class="p-2 rounded-lg text-sec hover:text-main transition">
+          <!-- Icono Luna (visible en modo claro) -->
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <!-- Icono Sol (visible en modo oscuro) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-6">
+
+    <!-- =========================================================
+         PORTADA LIMPIA
+         ========================================================= -->
+    <section id="inicio" class="pt-14 pb-10 sm:pt-20 sm:pb-14 border-b border-app">
+      <p class="font-mono text-xs text-accent tracking-wide">
+        Inserción a la Vida Universitaria (Gr. 50) · Docente: Marisol Muñoz Muñoz · 2026
+      </p>
+
+      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-main leading-tight">
+        Portafolio Digital — Inserción a la Vida Universitaria
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base font-medium text-sec">
+        Sergio Alejandro Payán · Código 2369229 · Tecnología en Desarrollo de Software (TEDESOFT) · Universidad del Valle — Sede Regional Yumbo.
+      </p>
+
+      <p class="mt-5 text-sm sm:text-[15px] text-sec leading-relaxed max-w-2xl">
+        Aquí reuní todo lo que vimos y entregamos durante el semestre en <strong class="text-main font-medium">Inserción a la Vida Universitaria</strong>. Más allá de cumplir con las notas, este espacio muestra cómo conecté herramientas de desarrollo de software con cosas reales del día a día en la U: manejar la presión, organizar el tiempo sin engañarme, entender las reglas de Univalle y comunicarme mejor en equipo.
+      </p>
+
+      <!-- Justificación Tecnológica (corta y al grano) -->
+      <div id="justificacion" class="mt-8 surface-card rounded-2xl p-5 sm:p-6">
+        <p class="font-mono text-[11px] text-accent uppercase tracking-wider mb-1.5">Justificación de la herramienta</p>
+        <p class="text-sm text-sec leading-relaxed">
+          En vez de usar una plantilla genérica de Google Sites o Notion, armé este portafolio desde cero con HTML5, CSS3 y JavaScript puro en un solo archivo ligero. Como estudiante de Tecnología en Desarrollo de Software, tenía más sentido aplicar lo que sé hacer: controlar el diseño responsivo para móvil y PC, evitar dependencias pesadas y aterrizar los criterios de usabilidad e interacción humano-computador (SCC.E.4 y SCC.E.5) de nuestro PEP.
+        </p>
+        <div class="mt-3.5 flex flex-wrap gap-2 font-mono text-[11px] text-main">
+          <span class="surface-subtle px-2.5 py-1 rounded-md">HTML5 + CSS3 + JS ES6+</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-md">Single-File · Cero dependencias</span>
+          <span class="surface-subtle px-2.5 py-1 rounded-md">SCC.E.4 &amp; SCC.E.5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ÍNDICE LIMPIO DE LOS 7 TEMAS
+         ========================================================= -->
+    <section id="indice" class="py-10 border-b border-app">
+      <p class="font-mono text-xs text-muted uppercase tracking-wider mb-4">Índice de Contenidos</p>
+      <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+        <a href="#tema-1" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">01</span>
+          <span class="font-medium text-main">Módulo 1: Sprint 1 - Mi Perfil Pro</span>
+        </a>
+        <a href="#tema-2" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">02</span>
+          <span class="font-medium text-main">El Estrés en la Formación</span>
+        </a>
+        <a href="#tema-3" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">03</span>
+          <span class="font-medium text-main">Semana Posible</span>
+        </a>
+        <a href="#tema-4" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">04</span>
+          <span class="font-medium text-main">Modulo Sprint 2 - El Ecosistema Univalle</span>
+        </a>
+        <a href="#tema-5" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">05</span>
+          <span class="font-medium text-main">Funciones y Dependencias</span>
+        </a>
+        <a href="#tema-6" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">06</span>
+          <span class="font-medium text-main">Reglamentos y Normatividad</span>
+        </a>
+        <a href="#tema-7" class="surface-card rounded-xl px-4 py-3 flex items-center gap-3 sm:col-span-2 hover:border-[#9F1239]/50 transition">
+          <span class="font-mono text-xs text-accent">07</span>
+          <span class="font-medium text-main">Módulo, Sprint 3 - Soft Skills &amp; Teamwork</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTENIDO DE LOS 7 TEMAS
+         ========================================================= -->
+    <div class="py-12 space-y-8">
+
+      <!-- TEMA 1 -->
+      <article id="tema-1" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            01. Módulo 1: Sprint 1 - Mi Perfil Pro
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">Human OS v1.0</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Arrancamos viendo nuestras emociones como si fueran la arquitectura de un sistema operativo (<strong class="text-main font-medium">Human OS v1.0</strong>): cómo reaccionan primero la amígdala y el cuerpo (tipo BIOS) antes de que entre el neocórtex a analizar, y cómo usar un bloque <span class="font-mono text-xs text-main">try-catch</span> emocional y el semáforo de autorregulación para no estallar en medio de una entrega o una discusión en grupo.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Entender las emociones como datos neutros y no como "bugs" cambia mucho la forma de trabajar. En lugar de frustrarme cuando un código no compila o cuando hay tensión en un equipo, parar un segundo a revisar en qué color del semáforo estoy y poner música para bajarle revoluciones al cuerpo me ayuda a responder con cabeza fría y a conectar mejor con los demás.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver evidencia: Taller Code Review – Discóforum: La música y las emociones</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-4 text-xs text-sec">
+            <p><strong class="text-main">Integrantes:</strong> Sergio Alejandro Payán y Juan Esteban Meñaca Jiménez.</p>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">1. Play</strong>Escucha activa y conexión sensorial inmediata con lo que suena.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">2. Hardware</strong>Reacción física directa en el cuerpo (pulso, tensión o calma).</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">3. Software</strong>Procesamiento mental, recuerdos personales e interpretación.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">4. API</strong>Cómo expresamos lo que sentimos y sintonizamos con el equipo.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">5. Emotion Mixer</strong>Regular a propósito la energía o la calma según lo que toque hacer.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">6. Code Final</strong>Pasar de reaccionar por impulso a tomar decisiones conscientes.</div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-4 font-medium">Canción</th>
+                    <th class="pb-2 pr-4 font-medium">Artista</th>
+                    <th class="pb-2 font-medium">Propósito emocional (Playlist Grupal)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-medium text-main">Started From the Bottom</td>
+                    <td class="py-2.5 pr-4">Drake</td>
+                    <td class="py-2.5">Motivación: acordarme del esfuerzo acumulado y seguir firme bajo presión.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-medium text-main">The Winner Takes It All</td>
+                    <td class="py-2.5 pr-4">ABBA</td>
+                    <td class="py-2.5">Calma y aceptación: bajar el ritmo y digerir los momentos pesados.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-medium text-main">Master of Puppets</td>
+                    <td class="py-2.5 pr-4">Metallica</td>
+                    <td class="py-2.5">Energía y descarga: soltar tensión acumulada antes de un reto duro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="surface-card rounded-lg p-3 space-y-1">
+              <p><strong class="text-main">Fórmula del taller:</strong> <span class="font-mono">Canción + contexto + recuerdos + interpretación = experiencia emocional</span></p>
+              <p><strong class="text-main">Cierre grupal:</strong> La música funciona como un regulador práctico cuando se elige con intención según el estado emocional del momento.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 2 -->
+      <article id="tema-2" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            02. El Estrés en la Formación
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">Grupo 11</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Revisamos la diferencia clave entre el <strong class="text-main font-medium">eustrés</strong> (ese empujón positivo que te pone pilas para entregar a tiempo) y el <strong class="text-main font-medium">distrés</strong> (cuando el cortisol sostenido bloquea la memoria, da insomnio y te empuja a procrastinar en redes sociales), analizando cómo actuar antes de llegar al colapso.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Revisar la escala de estresores de <strong class="text-main font-medium">Holmes y Rahe</strong> me hizo caer en cuenta de que uno no se quema por un solo parcial, sino por sumar cargas sin pausar. Aplicar la atención plena (<strong class="text-main font-medium">Mindfulness</strong>) propuesta por <strong class="text-main font-medium">Jon Kabat-Zinn</strong> —respaldada en el ámbito universitario por estudios como el del <strong class="text-main font-medium">Inventario SISCO en la Universidad del Zulia</strong>— sirve bastante para cortar la rumiación mental y dejar de escapar al celular cuando una tarea da pereza o ansiedad.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver evidencia: Ficha Visual Grupo 11 — Inspectores del Estrés (Caso 3)</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-3 text-xs text-sec">
+            <p><strong class="text-main">Caso asignado (Grupo 3):</strong> "Un estudiante siente temor de participar en las clases virtuales."</p>
+            <p><strong class="text-main">Integrantes:</strong> Sergio Alejandro Payán, Juan Esteban Meñaca, Juan Pablo Urquijo y Stiven Santacruz.</p>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">1. Factor estresor</strong>Miedo a equivocarse y sentirse juzgado al abrir el micrófono en clase virtual.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">2. Emociones</strong>Ansiedad anticipatoria, inseguridad, nervios y bloqueo al hablar.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">3. Tipo de estrés</strong>Distrés predominante (evitación), con algo de eustrés cuando se prepara el tema.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">4. Efectos</strong>Tensión física, quedarse callado toda la clase y perder retroalimentación útil.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">5. Estrategia de afrontamiento</strong>Ir paso a paso: arrancar escribiendo en el chat, anotar una idea corta y respirar antes de intervenir.</div>
+              <div class="surface-card rounded-lg p-3"><strong class="text-main block mb-0.5">6. Red de apoyo</strong>Compañeros de grupo, el docente de la materia y Psicología de Bienestar Universitario.</div>
+              <div class="surface-card rounded-lg p-3 sm:col-span-2"><strong class="text-main block mb-0.5">7. Mensaje de apoyo</strong>Equivocarse es parte normal de aprender; esa duda que te da pena preguntar seguro la tiene medio salón.</div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 3 -->
+      <article id="tema-3" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            03. Semana Posible
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">Gestión del Tiempo</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Trabajamos la gestión del tiempo quitándole el mito de que solo falta descargar otra app: vimos que procrastinar es un tema de autorregulación emocional y que, para armar una <strong class="text-main font-medium">Semana Posible</strong>, toca medir el <span class="font-mono text-xs text-main">Runtime</span> real, usar <span class="font-mono text-xs text-main">Time Blocking</span> y dejar bloques amarillos de amortiguamiento (<span class="font-mono text-xs text-main">buffer</span>) para los imprevistos.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Hacer la auditoría de mi semana me abrió los ojos con el sesgo de optimismo: yo calculaba 1 hora para tareas de código que en realidad me tomaban 2.5 horas, mientras se me iban 24.5 horas a la semana en redes sociales. Dejar bloques amarillos de amortiguamiento para que un retraso no tumbe todo el día y respetar mi bloque de gimnasio temprano me ordenó la cabeza y bajó las entregas a última hora.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver evidencia: Plan de Gestión del Tiempo y Semana Posible (Fases 1 a 5)</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-4 text-xs text-sec">
+            <!-- Fase 1: Diagnóstico -->
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div class="surface-card rounded-lg p-3">
+                <span class="font-mono text-accent font-semibold">24.5 h/sem</span>
+                <p class="mt-1">Pantalla no productiva (3.5 h/día entre Instagram y TikTok).</p>
+              </div>
+              <div class="surface-card rounded-lg p-3">
+                <span class="font-mono text-main font-semibold">85% al límite</span>
+                <p class="mt-1">Entregas montadas sobre el cierre y bajón pos-almuerzo.</p>
+              </div>
+              <div class="surface-card rounded-lg p-3">
+                <span class="font-mono text-main font-semibold">30% – 40%</span>
+                <p class="mt-1">Sesgo de optimismo: calcular 1 h para tareas de 2.5 h.</p>
+              </div>
+            </div>
+
+            <!-- Fase 2: 3 Metas verificables -->
+            <div class="surface-card rounded-lg p-3.5 space-y-1.5">
+              <p class="font-medium text-main">Fase 2 · 3 Metas Verificables:</p>
+              <p>• <strong class="text-main">Cursos virtuales sin celular:</strong> Lunes y jueves de 10:00 a 12:00 en modo enfoque.</p>
+              <p>• <strong class="text-main">Gimnasio:</strong> Martes a sábado de 7:30 a 9:00 para arrancar el día activo.</p>
+              <p>• <strong class="text-main">Sueño constante:</strong> 7.5 horas diarias (11:00 p. m. a 6:30 a. m.).</p>
+            </div>
+
+            <!-- Fase 3 y 4: Tabla Horario Semanal Lunes-Domingo -->
+            <div class="overflow-x-auto">
+              <p class="font-medium text-main mb-2">Fases 3 y 4 · Arquitectura Semanal (Time Blocking Lunes – Domingo):</p>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-3 font-medium">Franja</th>
+                    <th class="pb-2 pr-3 font-medium">Lunes a Viernes</th>
+                    <th class="pb-2 font-medium">Sábado y Domingo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-main">06:30 – 09:30</td>
+                    <td class="py-2 pr-3">Despertar, gimnasio (Mar–Vie 7:30–9:00), desayuno y desplazamiento.</td>
+                    <td class="py-2">Sáb: Gimnasio 7:30–9:00 · Dom: Descanso y recarga.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-main">10:00 – 12:30</td>
+                    <td class="py-2 pr-3">Lun/Jue: Cursos virtuales sin celular · Mar/Mié/Vie: Deep Work técnico (2.5 h).</td>
+                    <td class="py-2">Sáb: Repaso o adelanto de proyecto · Dom: Tiempo personal / familia.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-main">12:30 – 14:30</td>
+                    <td class="py-2 pr-3">Almuerzo + caminata corta de 15 min para evitar el bajón de energía.</td>
+                    <td class="py-2">Almuerzo y descanso sin pantallas.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-accent">14:30 – 17:30</td>
+                    <td class="py-2 pr-3"><strong class="text-main">Bloques Buffer (Amortiguador)</strong> y tutorías / trabajo en equipo.</td>
+                    <td class="py-2">Sáb: Buffer de cierre · Dom: Planeación de la semana siguiente.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-main">18:00 – 22:00</td>
+                    <td class="py-2 pr-3">Bloques fijos de clases presenciales Univalle Sede Yumbo.</td>
+                    <td class="py-2">Ocio libre y preparación para dormir a las 11:00 p. m.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Fase 5: Tabla Bitácora de Bugs -->
+            <div class="overflow-x-auto">
+              <p class="font-medium text-main mb-2">Fase 5 · Bitácora de Bugs (Prueba de 7 días):</p>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-4 font-medium">Bug detectado</th>
+                    <th class="pb-2 font-medium">Parche aplicado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Retrasos de transporte los lunes</td>
+                    <td class="py-2">Salir 20 minutos antes para no des cuadrar el primer bloque.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Caer en notificaciones mientras estudio</td>
+                    <td class="py-2">Dejar el celular lejos y activar modo enfoque en las sesiones de 2.5 h.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Pesadez después de almorzar</td>
+                    <td class="py-2">Caminata breve de 10–20 min antes de volver al portátil.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Subestimar tiempo de código y pruebas</td>
+                    <td class="py-2">Asignar siempre bloques realistas de 2.5 h en vez de 1 h.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 4 -->
+      <article id="tema-4" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            04. Modulo Sprint 2 - El Ecosistema Univalle
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">PEP · 96 Créditos</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Exploramos cómo evolucionó nuestro programa desde PATSI (<strong class="text-main font-medium">Resolución 054 de 2010</strong>) hasta <strong class="text-main font-medium">Tecnología en Desarrollo de Software (Resoluciones 080 de 2019 y 217 de 2020)</strong> con Acreditación en Alta Calidad (2022), sus <strong class="text-main font-medium">96 créditos</strong> organizados en 14 competencias (SCC) y los canales reales de soporte dentro de Univalle.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Leer el <strong class="text-main font-medium">Proyecto Educativo del Programa (PEP TEDESOFT, actualización febrero de 2024)</strong> deja claro que la carrera va mucho más allá de tirar código: está alineada con estándares internacionales de <strong class="text-main font-medium">ACM/IEEE</strong>, la <strong class="text-main font-medium">Agenda 2030</strong> y <strong class="text-main font-medium">Visión Valle 2032</strong> para cerrar la brecha de talento TI que reporta el <strong class="text-main font-medium">MinTIC</strong>, además de dejar listo el puente hacia Ingeniería de Sistemas (PAIS).
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver síntesis: PEP TEDESOFT (Págs. 6–16), Patch Notes y Matriz de Soporte</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-4 text-xs text-sec">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface-card rounded-lg p-3.5 space-y-1.5">
+                <p class="font-medium text-main">Claves del PEP (96 créditos · 14 SCC)</p>
+                <p>• <strong class="text-main">Desarrollo de Software:</strong> Análisis, arquitectura, codificación y pruebas.</p>
+                <p>• <strong class="text-main">HCI / UI-UX:</strong> Interfaces centradas en la usabilidad (<span class="font-mono">SCC.E.4</span>).</p>
+                <p>• <strong class="text-main">Infraestructura TIC:</strong> Redes, bases de datos y despliegue (<span class="font-mono">SCC.E.5</span>).</p>
+                <p>• <strong class="text-main">Puente PAIS:</strong> Continuidad directa hacia Ingeniería de Sistemas.</p>
+              </div>
+              <div class="surface-card rounded-lg p-3.5 space-y-1.5">
+                <p class="font-medium text-main">Patch Notes (Resolución 237)</p>
+                <p>Actualización curricular sobre los 96 créditos que fortalece las habilidades transversales en comunicación técnica, ética digital y trabajo colaborativo, manteniendo el equilibrio entre lógica matemática y práctica temprana de software.</p>
+              </div>
+            </div>
+
+            <!-- Matriz de Soporte Técnico (Troubleshooting) -->
+            <div class="overflow-x-auto">
+              <p class="font-medium text-main mb-2">Matriz de Soporte Institucional (Troubleshooting):</p>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-4 font-medium">Necesidad / Problema</th>
+                    <th class="pb-2 font-medium">Dependencia / Canal Univalle</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Matrícula, adiciones, cancelaciones y grado</td>
+                    <td class="py-2">Registro Académico / Secretaría Académica Sede Yumbo.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Libros, artículos científicos y bases de datos</td>
+                    <td class="py-2">División de Bibliotecas (Catálogo OPAC y portal A to Z).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Salud, psicología, deporte o apoyo socioeconómico</td>
+                    <td class="py-2">Bienestar Universitario (Sede Yumbo).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 text-main font-medium">Ajustes razonables o atención por VBG</td>
+                    <td class="py-2">Rutas institucionales de Inclusión (Acuerdo 004) y Género (Acuerdo 009).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 5 -->
+      <article id="tema-5" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            05. Funciones y Dependencias
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">Sede Yumbo</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Analizamos la Misión y Visión de Univalle, la estructura orgánica de regionalización y el papel estratégico que cumple la <strong class="text-main font-medium">Sede Regional Yumbo</strong> en el corredor industrial del Pacífico, conectando la formación universitaria con el sector productivo local.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Cruzar los datos socioeconómicos de <strong class="text-main font-medium">Yumbo Cómo Vamos (2025)</strong> con los reportes de la <strong class="text-main font-medium">Dirección de Sede Yumbo (2026)</strong> permite dimensionar dónde estamos parados: estudiar desarrollo de software en un municipio con 115.267 habitantes y 4.699 empresas formales —donde sistemas y software lideran históricamente los graduados de la sede— es una oportunidad real para aportar soluciones sin tener que salir de la región.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver radiografía: Sede Regional Yumbo en cifras (2026)</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-accent">1.338</p>
+              <p class="text-sec mt-0.5">Estudiantes matriculados (+56% en 4 años)</p>
+            </div>
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-main">1.856</p>
+              <p class="text-sec mt-0.5">Graduados (545 en sistemas y software)</p>
+            </div>
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-main">130</p>
+              <p class="text-sec mt-0.5">Profesores activos en la sede</p>
+            </div>
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-main">33</p>
+              <p class="text-sec mt-0.5">Funcionarios directivos y operativos</p>
+            </div>
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-main">7</p>
+              <p class="text-sec mt-0.5">Programas activos (5 tec. + 2 prof.)</p>
+            </div>
+            <div class="surface-card rounded-lg p-3">
+              <p class="font-mono text-base font-semibold text-main">71.369,47 m²</p>
+              <p class="text-sec mt-0.5">Lote propio en consolidación</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 6 -->
+      <article id="tema-6" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            06. Reglamentos y Normatividad
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">Estatuto y BRA</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Repasamos las reglas de juego de la universidad: desde las políticas de protección (<strong class="text-main font-medium">Acuerdo 009</strong> de Equidad de Género y <strong class="text-main font-medium">Acuerdo 004 de 2013</strong> de Inclusión) hasta el <strong class="text-main font-medium">Estatuto Estudiantil (Acuerdo 009 de 1997)</strong> —derechos, deberes, evaluaciones y estímulos— y las reglas de <strong class="text-main font-medium">Bajo Rendimiento Académico (Acuerdo 006 de 2023)</strong>.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> Conocer el <strong class="text-main font-medium">Acuerdo 009 de 1997</strong> y los cambios del <strong class="text-main font-medium">Acuerdo 006 de 2023</strong> evita meterse en líos por puro desconocimiento. Lo que más rescato es que el nuevo esquema de Bajo Rendimiento no está pensado solo para sacar gente, sino para activar alertas tempranas y acompañamiento estudiantil obligatorio antes de que la situación se vuelva crítica.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver matriz normativa: Evaluaciones, Estímulos y Verificador BRA</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-4 text-xs text-sec">
+            <!-- Evaluaciones y Estímulos -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface-card rounded-lg p-3.5 space-y-1">
+                <p class="font-medium text-main">Tipos de Evaluación (Caps. IV y V)</p>
+                <p>• <strong class="text-main">Parciales:</strong> Evaluaciones regulares durante el semestre.</p>
+                <p>• <strong class="text-main">Opcionales:</strong> Recuperar una nota baja; queda la nota más alta.</p>
+                <p>• <strong class="text-main">Habilitación:</strong> Examen extra tras perder con nota definitiva &ge; 2.0.</p>
+                <p>• <strong class="text-main">Validación:</strong> Demostrar conocimiento previo sin haber cursado/perdido la materia.</p>
+              </div>
+              <div class="surface-card rounded-lg p-3.5 space-y-1">
+                <p class="font-medium text-main">Estímulos Académicos (Cap. XV)</p>
+                <p>• <strong class="text-main">5 Primeros Puestos:</strong> Top 5 de la cohorte con promedio &ge; 3.8, carga completa y sin habilitaciones (exoneración 100% matrícula financiera).</p>
+                <p>• <strong class="text-main">Mejor Graduando:</strong> Promedio acumulado más alto de la promoción, sin materias repetidas ni habilitadas.</p>
+              </div>
+            </div>
+
+            <!-- Causales y Resolución BRA -->
+            <div class="surface-card rounded-lg p-3.5 space-y-1">
+              <p class="font-medium text-main">4 Causales de Bajo Rendimiento Académico (Acuerdo 006-2023):</p>
+              <p>1. Reprobar el 50% o más de los créditos matriculados en un periodo.</p>
+              <p>2. Reprobar una materia cursada como repitente por primera vez (excepción: primer BRA con promedio acumulado &ge; 3.5).</p>
+              <p>3. Reprobar 2 o más materias como repitente en el mismo periodo.</p>
+              <p>4. Reprobar una o más materias cursadas como repitente por segunda vez.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-4 font-medium">Instancia BRA</th>
+                    <th class="pb-2 font-medium">¿Qué exige el Acuerdo 006-2023 para seguir?</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">1er BRA</td>
+                    <td class="py-2">Asistir de forma obligatoria al programa de Acompañamiento Estudiantil.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">2do BRA</td>
+                    <td class="py-2">Cumplir al menos una: haber ido a acompañamiento desde el 1er BRA, promedio acumulado &ge; 3.30 o avance &ge; 60% (con matrícula asesorada).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">3er BRA</td>
+                    <td class="py-2">Cumplir las tres: acompañamiento desde el 2do BRA, promedio acumulado &ge; 3.50 y avance &ge; 80%.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Verificador discreto de estado académico -->
+            <div class="surface-card rounded-lg p-3.5">
+              <p class="font-medium text-main mb-2">Verificador rápido de continuidad BRA (Acuerdo 006-2023)</p>
+              <div class="grid sm:grid-cols-3 gap-2.5 items-end">
+                <label class="block">
+                  <span class="text-[11px] text-muted block mb-1">Instancia</span>
+                  <select id="bra-level" class="w-full rounded-lg border border-app surface-subtle px-2.5 py-1.5 text-xs text-main">
+                    <option value="1">1er BRA</option>
+                    <option value="2">2do BRA</option>
+                    <option value="3">3er BRA</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-[11px] text-muted block mb-1">Promedio acumulado</span>
+                  <input id="bra-avg" type="number" step="0.1" min="0" max="5" value="3.5" class="w-full rounded-lg border border-app surface-subtle px-2.5 py-1.5 text-xs text-main font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[11px] text-muted block mb-1">Avance del programa (%)</span>
+                  <input id="bra-prog" type="number" step="5" min="0" max="100" value="65" class="w-full rounded-lg border border-app surface-subtle px-2.5 py-1.5 text-xs text-main font-mono" />
+                </label>
+              </div>
+              <p id="bra-result" class="mt-2.5 text-[11px] text-main font-medium">
+                1er BRA: Continúa en el programa con asistencia obligatoria a Acompañamiento Estudiantil.
+              </p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TEMA 7 -->
+      <article id="tema-7" class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight text-main">
+            07. Módulo, Sprint 3 - Soft Skills &amp; Teamwork
+          </h2>
+          <span class="font-mono text-[11px] text-muted shrink-0">PQRSD y Firma</span>
+        </div>
+
+        <p class="mt-3 text-sm text-sec leading-relaxed">
+          Cerramos trabajando la comunicación formal e institucional: cómo radicar trámites en el sistema <strong class="text-main font-medium">PQRSD (Resolución de Rectoría No. 2.558 de 2016)</strong> a través de canales como SAIA, cómo estructurar una solicitud con hechos y sustento normativo, y por qué escribir bien es una habilidad técnica clave en desarrollo de software.
+        </p>
+
+        <p class="mt-4 text-sm text-sec leading-relaxed border-l-2 border-app pl-4">
+          <strong class="text-main font-medium">Mi reflexión:</strong> En un proyecto de software casi el 70% del tiempo se va leyendo documentación, escribiendo commits o coordinando con el equipo, no solo tirando líneas de código. Saber radicar una solicitud formal bajo la <strong class="text-main font-medium">Resolución de Rectoría No. 2.558 de 2016</strong>, describir un error sin ambigüedades y cerrar cada correo con mi firma institucional hace que la comunicación sea clara y profesional.
+        </p>
+
+        <details class="mt-5 surface-subtle rounded-xl px-4 py-3">
+          <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-medium text-main">
+            <span>Ver evidencia: Plazos PQRSD, Precisión Técnica y Firma Institucional de Gmail</span>
+            <svg class="chevron-icon w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-app space-y-5 text-xs text-sec">
+            <!-- Guía PQRSD -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface-card rounded-lg p-3.5 space-y-1">
+                <p class="font-medium text-main">Plazos de Respuesta PQRSD (Días Hábiles)</p>
+                <p>• <strong class="text-main">10 días hábiles:</strong> Petición de información o solicitud de documentos.</p>
+                <p>• <strong class="text-main">15 días hábiles:</strong> Queja, reclamo, sugerencia o felicitación.</p>
+                <p>• <strong class="text-main">30 días hábiles:</strong> Consulta que requiere estudio técnico o normativo profundo.</p>
+                <p>• <strong class="text-main">Canal oficial:</strong> Ventanilla Virtual SAIA o <span class="font-mono">pqrsd.yumbo@correounivalle.edu.co</span>.</p>
+              </div>
+              <div class="surface-card rounded-lg p-3.5 space-y-1">
+                <p class="font-medium text-main">Anatomía de una Solicitud Formal (5 Pasos)</p>
+                <p>1. <strong class="text-main">Encabezado y destinatario:</strong> A quién va dirigida (Dirección de Programa / Consejo).</p>
+                <p>2. <strong class="text-main">Hechos:</strong> Contar qué pasó de forma objetiva y con datos verificables.</p>
+                <p>3. <strong class="text-main">Sustento normativo:</strong> Citar el artículo o acuerdo que respalda el pedido.</p>
+                <p>4. <strong class="text-main">Petición concreta:</strong> Decir exactamente qué se solicita.</p>
+                <p>5. <strong class="text-main">Despedida y firma:</strong> Cierre respetuoso con datos completos.</p>
+              </div>
+            </div>
+
+            <!-- Tabla comparativa de precisión técnica -->
+            <div class="overflow-x-auto">
+              <p class="font-medium text-main mb-2">De la ambigüedad a la precisión técnica:</p>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="font-mono text-muted border-b border-app">
+                    <th class="pb-2 pr-4 font-medium">Contexto</th>
+                    <th class="pb-2 pr-4 font-medium">Escritura ambigua</th>
+                    <th class="pb-2 font-medium">Escritura efectiva</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200/60 dark:divide-gray-700/60">
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">Commit</td>
+                    <td class="py-2 pr-4">"Arreglé cosas del login"</td>
+                    <td class="py-2 text-main">"Corrige validación de token JWT"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">Reporte de bug</td>
+                    <td class="py-2 pr-4">"La página se cae a veces"</td>
+                    <td class="py-2 text-main">"Error 500 al enviar formulario vacío"</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-medium text-main">Correo formal</td>
+                    <td class="py-2 pr-4">"Profe no me dio el código"</td>
+                    <td class="py-2 text-main">"Solicito revisión de error en compilación"</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Vista previa fiel de la Firma Institucional -->
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-2">
+                <span class="font-mono text-[11px] text-muted uppercase">Firma Institucional · Gmail</span>
+                <button id="copy-signature-btn" type="button" class="font-mono text-[11px] text-accent hover:opacity-80 transition">
+                  Copiar firma
+                </button>
+              </div>
+
+              <div class="rounded-xl border border-app bg-white text-zinc-900 p-4 sm:p-5">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-full bg-[#9F1239] text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="font-bold text-sm leading-none">UV</span>
+                    <span class="font-mono text-[7px] mt-0.5 tracking-tight">Sede Yumbo</span>
+                  </div>
+                  <div class="h-12 w-px bg-[#9F1239] shrink-0"></div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-zinc-900 leading-tight">Sergio Alejandro Payán</p>
+                    <p class="text-xs text-zinc-700 mt-0.5">Estudiante</p>
+                    <span class="inline-block font-mono text-[11px] text-zinc-800 bg-zinc-100 px-2 py-0.5 rounded mt-1">
+                      Código: 2369229
+                    </span>
+                    <p class="text-[11px] text-zinc-600 mt-1">
+                      <strong class="text-zinc-900">Universidad del Valle</strong> · Sede Yumbo
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-3.5 h-1.5 w-full rounded-full bg-[#9F1239]"></div>
+              </div>
+              <p id="copy-feedback" class="mt-1.5 text-[11px] text-accent hidden" role="status">Firma copiada al portapapeles.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA DISCRETO (SIN BIBLIOGRAFÍA)
+       ========================================================= -->
+  <footer class="border-t border-app py-6 mt-4">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 text-center text-xs text-muted font-mono">
+      Sergio Alejandro Payán · Cód. 2369229 · Universidad del Valle — Sede Yumbo · 2026
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL "DEFENSA 6 MIN" (GUION COLOQUIAL Y NATURAL)
+       ========================================================= -->
+  <div id="defense-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="defense-title">
+    <div class="surface-card w-full max-w-md rounded-2xl p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-app">
+        <h3 id="defense-title" class="text-sm font-semibold text-main">Guion Defensa Oral · 6:00 min</h3>
+        <button id="close-defense-btn" type="button" aria-label="Cerrar modal" class="text-muted hover:text-main text-sm px-2 py-1">✕</button>
+      </div>
+
+      <!-- Cronómetro 6:00 -->
+      <div class="my-5 text-center">
+        <div id="timer-display" class="font-mono text-4xl font-bold text-main tracking-wider">06:00</div>
+        <div class="mt-4 flex items-center justify-center gap-2 text-xs font-medium">
+          <button id="timer-start" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#9F1239] text-white hover:opacity-90 transition">Iniciar</button>
+          <button id="timer-pause" type="button" class="px-3.5 py-1.5 rounded-lg surface-subtle text-main hover:opacity-80 transition">Pausar</button>
+          <button id="timer-reset" type="button" class="px-3.5 py-1.5 rounded-lg text-sec hover:text-main transition">Reiniciar</button>
+        </div>
+      </div>
+
+      <!-- Guion coloquial en 4 bloques de tiempo -->
+      <ol class="space-y-2.5 text-xs text-sec border-t border-app pt-4 leading-relaxed">
+        <li><strong class="font-mono text-main">0:00 – 1:15 · Arrancada:</strong> "Hola, soy Sergio Alejandro Payán. En vez de usar una plantilla de Google Sites, armé este portafolio desde cero en un solo archivo HTML5, CSS3 y JS puro para aplicar usabilidad y diseño responsivo (SCC.E.4 y SCC.E.5) de nuestra carrera."</li>
+        <li><strong class="font-mono text-main">1:15 – 2:45 · Autogestión:</strong> "En <em>Módulo 1: Sprint 1 - Mi Perfil Pro</em> trabajamos el <span class="font-mono">try-catch</span> emocional y el taller Discóforum con música para regularnos; en <em>El Estrés en la Formación</em> vimos la diferencia entre eustrés y distrés con el caso virtual del Grupo 11; y en <em>Semana Posible</em> bajé mis 24.5 horas de redes metiendo bloques amarillos de amortiguamiento."</li>
+        <li><strong class="font-mono text-main">2:45 – 4:30 · U y Reglas:</strong> "En <em>Modulo Sprint 2 - El Ecosistema Univalle</em> conectamos los 96 créditos del PEP con la brecha TI del MinTIC; en <em>Funciones y Dependencias</em> vimos cómo la Sede Yumbo crece un 56% junto a más de 4.600 empresas; y en <em>Reglamentos y Normatividad</em> repasamos el Estatuto y el Acuerdo 006-2023 de Bajo Rendimiento."</li>
+        <li><strong class="font-mono text-main">4:30 – 6:00 · Cierre:</strong> "Cerramos con <em>Módulo, Sprint 3 - Soft Skills &amp; Teamwork</em>: cómo radicar una PQRSD bajo la Resolución 2.558, escribir reportes técnicos claros y usar mi firma institucional de Gmail en cada correo."</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT NATIVO (ES6+)
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 1. Barra de progreso de lectura (2px) */
+      const progressBar = document.getElementById('reading-progress');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      /* 2. Toggle Modo Claro / Oscuro suave */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+
+      themeBtn.addEventListener('click', () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+        iconMoon.classList.toggle('hidden', isLight);
+        iconSun.classList.toggle('hidden', !isLight);
+      });
+
+      /* 3. Verificador discreto de continuidad BRA (Acuerdo 006-2023) */
+      const braLevel = document.getElementById('bra-level');
+      const braAvg = document.getElementById('bra-avg');
+      const braProg = document.getElementById('bra-prog');
+      const braResult = document.getElementById('bra-result');
+
+      const evaluateBra = () => {
+        if (!braLevel || !braAvg || !braProg || !braResult) return;
+        const level = braLevel.value;
+        const avg = parseFloat(braAvg.value) || 0;
+        const prog = parseFloat(braProg.value) || 0;
+
+        if (level === '1') {
+          braResult.textContent = '1er BRA: Continúa en el programa con asistencia obligatoria a Acompañamiento Estudiantil.';
+        } else if (level === '2') {
+          const ok = avg >= 3.3 || prog >= 60;
+          braResult.textContent = ok
+            ? '2do BRA: Cumple criterio numérico/avance (o acompañamiento previo). Continúa con matrícula asesorada.'
+            : '2do BRA: Requiere haber asistido a Acompañamiento desde el 1er BRA, promedio ≥ 3.30 o avance ≥ 60%.';
+        } else {
+          const ok = avg >= 3.5 && prog >= 80;
+          braResult.textContent = ok
+            ? '3er BRA: Cumple promedio ≥ 3.50 y avance ≥ 80% (requiere además acompañamiento desde el 2do BRA).'
+            : '3er BRA: Exige cumplir simultáneamente promedio ≥ 3.50, avance ≥ 80% y acompañamiento previo.';
+        }
+      };
+
+      if (braLevel && braAvg && braProg) {
+        braLevel.addEventListener('change', evaluateBra);
+        braAvg.addEventListener('input', evaluateBra);
+        braProg.addEventListener('input', evaluateBra);
+      }
+
+      /* 4. Copiar Firma Institucional (usando execCommand por compatibilidad iFrame) */
+      const copyBtn = document.getElementById('copy-signature-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const textToCopy = [
+            'Sergio Alejandro Payán',
+            'Estudiante · Tecnología en Desarrollo de Software',
+            'Código: 2369229',
+            'Universidad del Valle — Sede Yumbo'
+          ].join('\n');
+
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = textToCopy;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'absolute';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+
+          try {
+            document.execCommand('copy');
+            copyFeedback.classList.remove('hidden');
+            setTimeout(() => copyFeedback.classList.add('hidden'), 2500);
+          } catch (err) {
+            // Silencioso en caso de bloqueo del navegador
+          } finally {
+            document.body.removeChild(tempTextarea);
+          }
+        });
+      }
+
+      /* 5. Modal Defensa 6 min y Cronómetro */
+      const modal = document.getElementById('defense-modal');
+      const openBtn = document.getElementById('open-defense-btn');
+      const closeBtn = document.getElementById('close-defense-btn');
+
+      const toggleModal = (show) => {
+        modal.classList.toggle('hidden', !show);
+        modal.classList.toggle('flex', show);
+      };
+
+      openBtn.addEventListener('click', () => toggleModal(true));
+      closeBtn.addEventListener('click', () => toggleModal(false));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) toggleModal(false);
+      });
+
+      const TOTAL_SEC = 360;
+      let secondsLeft = TOTAL_SEC;
+      let intervalId = null;
+      const timerDisplay = document.getElementById('timer-display');
+
+      const renderTimer = () => {
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+      };
+
+      document.getElementById('timer-start').addEventListener('click', () => {
+        if (intervalId) return;
+        intervalId = setInterval(() => {
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            renderTimer();
+          } else {
+            clearInterval(intervalId);
+            intervalId = null;
+          }
+        }, 1000);
+      });
+
+      document.getElementById('timer-pause').addEventListener('click', () => {
+        clearInterval(intervalId);
+        intervalId = null;
+      });
+
+      document.getElementById('timer-reset').addEventListener('click', () => {
+        clearInterval(intervalId);
+        intervalId = null;
+        secondsLeft = TOTAL_SEC;
+        renderTimer();
+      });
+    });
+  </script>
+</body>
+</html>
