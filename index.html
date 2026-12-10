@@ -151,9 +151,6 @@
       <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium" aria-label="Navegación principal">
         <a href="#indice" class="nav-link hidden sm:inline">Temas</a>
         <a href="#justificacion" class="nav-link hidden md:inline">Enfoque Técnico</a>
-        <button id="open-defense-btn" type="button" class="text-accent hover:opacity-80 transition font-medium px-2 py-1 rounded-lg">
-          Defensa 6 min
-        </button>
         <button id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"
           class="p-2 rounded-lg text-sec hover:text-main transition">
           <!-- Icono Luna (visible en modo claro) -->
@@ -834,36 +831,6 @@
   </footer>
 
   <!-- =========================================================
-       MODAL "DEFENSA 6 MIN" (GUION COLOQUIAL Y NATURAL)
-       ========================================================= -->
-  <div id="defense-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="defense-title">
-    <div class="surface-card w-full max-w-md rounded-2xl p-6 shadow-xl">
-      <div class="flex items-center justify-between pb-3 border-b border-app">
-        <h3 id="defense-title" class="text-sm font-semibold text-main">Guion Defensa Oral · 6:00 min</h3>
-        <button id="close-defense-btn" type="button" aria-label="Cerrar modal" class="text-muted hover:text-main text-sm px-2 py-1">✕</button>
-      </div>
-
-      <!-- Cronómetro 6:00 -->
-      <div class="my-5 text-center">
-        <div id="timer-display" class="font-mono text-4xl font-bold text-main tracking-wider">06:00</div>
-        <div class="mt-4 flex items-center justify-center gap-2 text-xs font-medium">
-          <button id="timer-start" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#9F1239] text-white hover:opacity-90 transition">Iniciar</button>
-          <button id="timer-pause" type="button" class="px-3.5 py-1.5 rounded-lg surface-subtle text-main hover:opacity-80 transition">Pausar</button>
-          <button id="timer-reset" type="button" class="px-3.5 py-1.5 rounded-lg text-sec hover:text-main transition">Reiniciar</button>
-        </div>
-      </div>
-
-      <!-- Guion coloquial en 4 bloques de tiempo -->
-      <ol class="space-y-2.5 text-xs text-sec border-t border-app pt-4 leading-relaxed">
-        <li><strong class="font-mono text-main">0:00 – 1:15 · Arrancada:</strong> "Hola, soy Sergio Alejandro Payán. En vez de usar una plantilla de Google Sites, armé este portafolio desde cero en un solo archivo HTML5, CSS3 y JS puro para aplicar usabilidad y diseño responsivo (SCC.E.4 y SCC.E.5) de nuestra carrera."</li>
-        <li><strong class="font-mono text-main">1:15 – 2:45 · Autogestión:</strong> "En <em>Módulo 1: Sprint 1 - Mi Perfil Pro</em> trabajamos el <span class="font-mono">try-catch</span> emocional y el taller Discóforum con música para regularnos; en <em>El Estrés en la Formación</em> vimos la diferencia entre eustrés y distrés con el caso virtual del Grupo 11; y en <em>Semana Posible</em> bajé mis 24.5 horas de redes metiendo bloques amarillos de amortiguamiento."</li>
-        <li><strong class="font-mono text-main">2:45 – 4:30 · U y Reglas:</strong> "En <em>Modulo Sprint 2 - El Ecosistema Univalle</em> conectamos los 96 créditos del PEP con la brecha TI del MinTIC; en <em>Funciones y Dependencias</em> vimos cómo la Sede Yumbo crece un 56% junto a más de 4.600 empresas; y en <em>Reglamentos y Normatividad</em> repasamos el Estatuto y el Acuerdo 006-2023 de Bajo Rendimiento."</li>
-        <li><strong class="font-mono text-main">4:30 – 6:00 · Cierre:</strong> "Cerramos con <em>Módulo, Sprint 3 - Soft Skills &amp; Teamwork</em>: cómo radicar una PQRSD bajo la Resolución 2.558, escribir reportes técnicos claros y usar mi firma institucional de Gmail en cada correo."</li>
-      </ol>
-    </div>
-  </div>
-
-  <!-- =========================================================
        JAVASCRIPT NATIVO (ES6+)
        ========================================================= -->
   <script>
@@ -956,58 +923,6 @@
           }
         });
       }
-
-      /* 5. Modal Defensa 6 min y Cronómetro */
-      const modal = document.getElementById('defense-modal');
-      const openBtn = document.getElementById('open-defense-btn');
-      const closeBtn = document.getElementById('close-defense-btn');
-
-      const toggleModal = (show) => {
-        modal.classList.toggle('hidden', !show);
-        modal.classList.toggle('flex', show);
-      };
-
-      openBtn.addEventListener('click', () => toggleModal(true));
-      closeBtn.addEventListener('click', () => toggleModal(false));
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) toggleModal(false);
-      });
-
-      const TOTAL_SEC = 360;
-      let secondsLeft = TOTAL_SEC;
-      let intervalId = null;
-      const timerDisplay = document.getElementById('timer-display');
-
-      const renderTimer = () => {
-        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-        const s = String(secondsLeft % 60).padStart(2, '0');
-        timerDisplay.textContent = `${m}:${s}`;
-      };
-
-      document.getElementById('timer-start').addEventListener('click', () => {
-        if (intervalId) return;
-        intervalId = setInterval(() => {
-          if (secondsLeft > 0) {
-            secondsLeft--;
-            renderTimer();
-          } else {
-            clearInterval(intervalId);
-            intervalId = null;
-          }
-        }, 1000);
-      });
-
-      document.getElementById('timer-pause').addEventListener('click', () => {
-        clearInterval(intervalId);
-        intervalId = null;
-      });
-
-      document.getElementById('timer-reset').addEventListener('click', () => {
-        clearInterval(intervalId);
-        intervalId = null;
-        secondsLeft = TOTAL_SEC;
-        renderTimer();
-      });
     });
   </script>
 </body>
